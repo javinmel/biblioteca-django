@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Libros{% endblock %}
+
+{% block content %}
+<h2>Libros Disponibles</h2>
+<hr>
+<div class="row">
+    {% for libro in libros %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ libro.titulo }}</h5>
+                <p class="card-text">Autor: {{ libro.autor }}</p>
+                <span class="badge {% if libro.estado == 'disponible' %}bg-success{% else %}bg-warning{% endif %}">
+                    {{ libro.get_estado_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
